@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz: This is my house – Brainy kl. 5</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 2em auto; padding: 10px; }
+    .question { margin-bottom: 1.5em; }
+    .feedback { font-weight: bold; margin-top: 0.5em; }
+    .correct { color: green; }
+    .wrong { color: red; }
+    input { padding: 5px; width: 200px; }
+    button { padding: 5px 10px; }
+  </style>
+</head>
+<body>
+  <h1>Quiz: This is my house</h1>
+
+  <div class="question">
+    <label>1. There ___ a kitchen and a living room downstairs. (are/is)</label><br>
+    <input id="q1">
+    <button onclick="check1()">Check</button>
+    <div id="f1" class="feedback"></div>
+  </div>
+
+  <div class="question">
+    <label>2. The bathroom is ___ the bedroom. (behind/next to/in front of)</label><br>
+    <input id="q2">
+    <button onclick="check2()">Check</button>
+    <div id="f2" class="feedback"></div>
+  </div>
+
+  <div class="question">
+    <label>3. There ___ a garage ___ the basement. (is/in/next to)</label><br>
+    <input id="q3a" style="width:60px;"> &nbsp;
+    <input id="q3b" style="width:80px;">
+    <button onclick="check3()">Check</button>
+    <div id="f3" class="feedback"></div>
+  </div>
+
+  <script>
+    function check1() {
+      const ans = document.getElementById("q1").value.trim().toLowerCase();
+      const f = document.getElementById("f1");
+      f.textContent = ans === "are" ? "Correct!" : "Try again!";
+      f.className = ans === "are" ? "feedback correct" : "feedback wrong";
+    }
+
+    function check2() {
+      const ans = document.getElementById("q2").value.trim().toLowerCase();
+      const f = document.getElementById("f2");
+      f.textContent = ans === "behind" ? "Correct!" : "Try again!";
+      f.className = ans === "behind" ? "feedback correct" : "feedback wrong";
+    }
+
+    function check3() {
+      const a = document.getElementById("q3a").value.trim().toLowerCase();
+      const b = document.getElementById("q3b").value.trim().toLowerCase();
+      const f = document.getElementById("f3");
+      if (a === "is" && b === "next to") {
+        f.textContent = "Correct!";
+        f.className = "feedback correct";
+      } else {
+        f.textContent = "Try again!";
+        f.className = "feedback wrong";
+      }
+    }
+  </script>
+</body>
+</html>
